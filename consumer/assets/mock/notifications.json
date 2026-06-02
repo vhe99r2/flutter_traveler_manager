@@ -1,0 +1,57 @@
+{
+  "data": [
+    {
+      "id": "1",
+      "userName": "Traveler121314",
+      "action": "Shared a Site",
+      "siteName": "Jug Indoor Site",
+      "userImage": "https://example.com/images/user1.png",
+      "siteImage": "https://example.com/images/jug.png",
+      "createdAt": "2026-02-10T09:30:00Z",
+      "isRead": false
+    },
+    {
+      "id": "2",
+      "userName": "Traveler161718",
+      "action": "Shared a Site",
+      "siteName": "Toronto",
+      "userImage": "https://example.com/images/user2.png",
+      "siteImage": "https://example.com/images/toronto.png",
+      "createdAt": "2026-02-10T09:15:00Z",
+      "isRead": true
+    },
+    {
+      "id": "3",
+      "userName": "Traveler7891011",
+      "action": "Invited you to a Site",
+      "siteName": "City Outdoor Site",
+      "userImage": "https://example.com/images/user3.png",
+      "siteImage": "https://example.com/images/city.png",
+      "createdAt": "2026-02-09T14:00:00Z",
+      "isRead": false
+    },
+    {
+      "id": "4",
+      "userName": "Architecture Museum",
+      "action": "Updated a Site",
+      "siteName": "Spiral Construction",
+      "userImage": "https://example.com/images/museum.png",
+      "siteImage": "https://example.com/images/spiral.png",
+      "createdAt": "2020-06-30T10:00:00Z",
+      "isRead": true
+    },
+    {
+      "id": "5",
+      "userName": "Architecture Museum",
+      "action": "Added a New Site",
+      "siteName": "Buildings",
+      "userImage": "https://example.com/images/museum.png",
+      "siteImage": "https://example.com/images/building.png",
+      "createdAt": "2020-06-30T12:30:00Z",
+      "isRead": true
+    }
+  ],
+  "message": "Notifications fetched successfully",
+  "error": null,
+  "statusCode": 200
+}

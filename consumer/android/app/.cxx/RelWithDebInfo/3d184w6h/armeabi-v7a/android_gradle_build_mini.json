@@ -1,0 +1,20 @@
+{
+  "buildFiles": [
+    "/home/ubuntu/sdk/flutter/packages/flutter_tools/gradle/src/main/groovy/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/usr/bin/ninja",
+      "-C",
+      "/home/ubuntu/AndroidStudioProjects/tmo/consumer/android/app/.cxx/RelWithDebInfo/3d184w6h/armeabi-v7a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/usr/bin/ninja",
+    "-C",
+    "/home/ubuntu/AndroidStudioProjects/tmo/consumer/android/app/.cxx/RelWithDebInfo/3d184w6h/armeabi-v7a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {}
+}

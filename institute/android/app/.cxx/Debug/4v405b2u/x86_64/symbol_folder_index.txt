@@ -1,0 +1,1 @@
+/home/ubuntu/AndroidStudioProjects/tmo/institute/build/app/intermediates/cxx/Debug/4v405b2u/obj/x86_64

@@ -1,0 +1,1 @@
+/home/ubuntu/AndroidStudioProjects/tmo/consumer/build/app/intermediates/cxx/RelWithDebInfo/3d184w6h/obj/armeabi-v7a

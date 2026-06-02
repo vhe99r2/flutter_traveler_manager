@@ -1,0 +1,2 @@
+/home/ubuntu/AndroidStudioProjects/tmo/institute/android/app/.cxx/RelWithDebInfo/251i412w/x86_64/CMakeFiles/edit_cache.dir
+/home/ubuntu/AndroidStudioProjects/tmo/institute/android/app/.cxx/RelWithDebInfo/251i412w/x86_64/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,314 @@
+import 'package:flutter/cupertino.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:go_router/go_router.dart';
+import 'package:tmo/featuers/me_profile/presentation/bloc/me_profile_bloc.dart';
+import '../../../../core/error/failures.dart';
+import '../../../../core/util/show_snackbar.dart';
+import '../bloc/profile_bloc.dart';
+
+
+class ProfileSummaryScreen extends StatefulWidget {
+  static const String name = "ProfileSummary";
+  const ProfileSummaryScreen({super.key});
+
+  @override
+  State<ProfileSummaryScreen> createState() => _ProfileSummaryScreenState();
+}
+
+class _ProfileSummaryScreenState extends State<ProfileSummaryScreen> {
+  final _formKey = GlobalKey<FormState>();
+  bool isEditMode = false;
+  final TextEditingController _emailBodyText = TextEditingController();
+  int _charCount = 0;
+  final int _maxCharLimit = 400;
+  bool _isDataLoaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _emailBodyText.addListener(_updateCharCount);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<ProfileBloc>().add(GetProfileSummaryEvent());
+    });
+  }
+
+  void _updateCharCount() {
+    setState(() {
+      _charCount = _emailBodyText.text.length;
+    });
+  }
+
+  @override
+  void dispose() {
+    _emailBodyText.removeListener(_updateCharCount);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<ProfileBloc, ProfileState>(
+      builder: (context, state) {
+        print("State--->>");
+        if (state is ProfileLoadingState) {
+          EasyLoading.show(status: 'Loading...'.tr());
+        } else if (state is GetProfileDataState) {
+          //   _emailBodyText.text= state.details.organisationDetail?.newUserEmailBody ?? '';
+          //profileImageUrl = state.details.organisationDetail?.logoImage;
+        }
+        return Scaffold(
+          resizeToAvoidBottomInset: true,
+          body: SafeArea(
+            child: Form(
+              key: _formKey,
+              child: Column(
+                children: [
+                  customHeader(),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 45),
+                          buildDescription("description".tr(), _emailBodyText),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(
+                      left: 5,
+                      right: 5,
+                      bottom: MediaQuery.of(context).viewInsets.bottom + 20,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        TextButton(
+                          onPressed: () =>  deletePopUp(),
+                          child: Text(
+                            'remove'.tr(),
+                            style: TextStyle(color: Colors.red),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () {
+                            if (_emailBodyText.text.isNotEmpty) {
+                              context
+                                  .read<ProfileBloc>()
+                                  .add(UpdateProfileSummaryEvent(_emailBodyText.text));
+                            }
+                          },
+                          child: Text(
+                            'btn_save'.tr(),
+                            style: TextStyle(color: Colors.blue),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+      listener: (context, state) async {
+        EasyLoading.dismiss();
+     if (state is UpdateProfileSummarySuccessState) {
+          EasyLoading.dismiss();
+          context.pop();
+          showSnackBar(context, 'profile_summary_updated_successfully'.tr());
+        } else if(state is DeleteProfileSummarySuccessState){
+       EasyLoading.dismiss();
+       context.pop();
+     }else if(state is GetProfileSummarySuccessState){
+       EasyLoading.dismiss();
+       _emailBodyText.text= state.summaryData.data?.profileSummary ?? '';
+        }
+     else if (state is ChangePasswordFailureState) {
+          EasyLoading.dismiss();
+          try {
+            if (state.failure is ExceptionFailure) {
+              showSnackBar(context, state.failure.props.first.toString());
+            } else if (state.failure is NetworkFailure) {
+              showSnackBarNoInternet(context);
+            } else if (state.failure is CacheFailure) {
+              print(" CacheFailure no token");
+            }
+          } catch (e) {
+            print("Exception no token");
+          }
+        }
+      },
+    );
+  }
+
+  Widget customHeader() {
+    return SizedBox(
+      height: 54,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          // Left Back Button
+          Positioned(
+            left: 0,
+            child: SizedBox(
+              width: 90,
+              child: TextButton(
+                onPressed: () {
+                  context.pop();
+                },
+                child: Row(
+                  children: [
+                    Icon(Icons.arrow_back_ios, color: Colors.blue, size: 18),
+                    SizedBox(width: 2),
+                    Text(
+                      'btn_text_back'.tr(),
+                      style: TextStyle(
+                        color: Colors.blue,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          // Title text
+          Center(
+            child: Text(
+              "profile_summary".tr(),
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+
+          // 👇 Invisible right widget for symmetry
+        ],
+      ),
+    );
+  }
+
+  Widget buildDescription(String title, TextEditingController controller) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    "about_me".tr(),
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleSmall
+                        ?.copyWith(fontSize: 17),
+                  ),
+                  const SizedBox(width: 3),
+                  Text(
+                    "(${"viewable_to_connected_profiles".tr()})",
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleSmall
+                        ?.copyWith(fontSize: 16,color:Colors.grey),
+                  )
+                ]
+              ),
+
+              const SizedBox(height: 5),
+              Container(
+                decoration: BoxDecoration(
+                  // border: Border.all(color: Colors.grey),
+                  borderRadius: BorderRadius.circular(12.0),
+                ),
+                child: TextFormField(
+                  maxLines: 8,
+                  maxLength: _maxCharLimit,
+                  controller: controller,
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleSmall
+                      ?.copyWith(fontSize: 17),
+                  onChanged: (value) {},
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  decoration: InputDecoration(
+                    contentPadding: const EdgeInsets.all(15),
+                    hintText: 'enter_text_here'.tr(),
+                    border: InputBorder.none,
+                    counterText: "",
+                  ),
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return 'validation_message_this_field_cannot_be_empty'
+                          .tr();
+                    }
+                    return null;
+                  },
+                  onTapOutside: (PointerDownEvent event) {
+                    FocusManager.instance.primaryFocus?.unfocus();
+                  },
+                ),
+              ),
+              // Character count display below the text field
+              Padding(
+                padding: const EdgeInsets.only(top: 4.0),
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    '$_charCount/$_maxCharLimit',
+                    style: TextStyle(
+                      color: _charCount > _maxCharLimit
+                          ? Colors.red
+                          : Colors.grey,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  void  removeEmailBody() {
+    context.read<ProfileBloc>().add(DeleteProfileSummaryEvent());
+  }
+
+  deletePopUp( ) {
+    return showCupertinoDialog(
+      context: context,
+      builder: (context) => CupertinoAlertDialog(
+        title: Text('remove'.tr()),
+        content: Text('remove_item_description'.tr()),
+        actions: <Widget>[
+          CupertinoDialogAction(
+            child: Text('cancel'.tr()),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          CupertinoDialogAction(
+            isDestructiveAction: true,
+            onPressed: () {
+              removeEmailBody();
+              Navigator.of(context).pop();
+            },
+            child: Text('remove'.tr()),
+          ),
+        ],
+      ),
+    );
+  }
+}

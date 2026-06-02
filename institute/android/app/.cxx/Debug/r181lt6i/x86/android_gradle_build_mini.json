@@ -1,0 +1,20 @@
+{
+  "buildFiles": [
+    "/home/ubuntu/sdk/flutter/packages/flutter_tools/gradle/src/main/groovy/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/usr/bin/ninja",
+      "-C",
+      "/home/ubuntu/AndroidStudioProjects/tmo/institute/android/app/.cxx/Debug/r181lt6i/x86",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/usr/bin/ninja",
+    "-C",
+    "/home/ubuntu/AndroidStudioProjects/tmo/institute/android/app/.cxx/Debug/r181lt6i/x86",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {}
+}

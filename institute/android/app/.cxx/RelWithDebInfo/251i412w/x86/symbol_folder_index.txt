@@ -1,0 +1,1 @@
+/home/ubuntu/AndroidStudioProjects/tmo/institute/build/app/intermediates/cxx/RelWithDebInfo/251i412w/obj/x86

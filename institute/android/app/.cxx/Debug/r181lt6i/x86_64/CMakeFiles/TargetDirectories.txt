@@ -1,0 +1,2 @@
+/home/ubuntu/AndroidStudioProjects/tmo/institute/android/app/.cxx/Debug/r181lt6i/x86_64/CMakeFiles/edit_cache.dir
+/home/ubuntu/AndroidStudioProjects/tmo/institute/android/app/.cxx/Debug/r181lt6i/x86_64/CMakeFiles/rebuild_cache.dir

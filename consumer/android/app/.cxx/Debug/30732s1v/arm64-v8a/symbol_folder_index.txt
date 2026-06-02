@@ -1,0 +1,1 @@
+/home/ubuntu/AndroidStudioProjects/tmo/consumer/build/app/intermediates/cxx/Debug/30732s1v/obj/arm64-v8a

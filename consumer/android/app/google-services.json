@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "801589187015",
+    "project_id": "tst-01-d2f62",
+    "storage_bucket": "tst-01-d2f62.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:801589187015:android:b6c9370d2ba5577b58c9e2",
+        "android_client_info": {
+          "package_name": "com.timesite.curator"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDSJ5mgeiF89BYASacus-FF46R-RV_yBGM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:801589187015:android:1dbdbfd62c20257558c9e2",
+        "android_client_info": {
+          "package_name": "com.timesite.traveller"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDSJ5mgeiF89BYASacus-FF46R-RV_yBGM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

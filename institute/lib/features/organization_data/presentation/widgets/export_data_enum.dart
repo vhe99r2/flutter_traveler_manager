@@ -1,0 +1,1 @@
+enum ExportDataEnum { collection, itemCategory,inMethods,outMethods,sucollections,locations,organizationUsers,permissionSets,organizationRoles,contacts, contactTypes,entities,entityTypes }

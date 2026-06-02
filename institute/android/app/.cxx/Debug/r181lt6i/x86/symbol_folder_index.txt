@@ -1,0 +1,1 @@
+/home/ubuntu/AndroidStudioProjects/tmo/institute/build/app/intermediates/cxx/Debug/r181lt6i/obj/x86
